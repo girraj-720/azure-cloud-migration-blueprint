@@ -1,0 +1,60 @@
+{
+  "workloads": [
+    {
+      "name": "erp-core-api",
+      "environment": "prod",
+      "criticality": "High",
+      "avg_cpu_pct": 42,
+      "active_connections": 180,
+      "paas_compatible": true,
+      "cloud_native_refactor": false,
+      "dependencies": ["erp-sql-db", "redis-session"],
+      "target_azure_service": "Azure Kubernetes Service (AKS)",
+      "host": "localhost",
+      "port": 443,
+      "health_url": ""
+    },
+    {
+      "name": "erp-sql-db",
+      "environment": "prod",
+      "criticality": "High",
+      "avg_cpu_pct": 55,
+      "active_connections": 95,
+      "paas_compatible": true,
+      "cloud_native_refactor": false,
+      "dependencies": [],
+      "target_azure_service": "Azure SQL Managed Instance",
+      "host": "localhost",
+      "port": 1433,
+      "health_url": ""
+    },
+    {
+      "name": "internal-reporting-vm",
+      "environment": "uat",
+      "criticality": "Low",
+      "avg_cpu_pct": 18,
+      "active_connections": 12,
+      "paas_compatible": false,
+      "cloud_native_refactor": false,
+      "dependencies": [],
+      "target_azure_service": "Azure Virtual Machine",
+      "host": "localhost",
+      "port": 80,
+      "health_url": ""
+    },
+    {
+      "name": "legacy-archive-node",
+      "environment": "dev",
+      "criticality": "Low",
+      "avg_cpu_pct": 1,
+      "active_connections": 0,
+      "paas_compatible": false,
+      "cloud_native_refactor": false,
+      "dependencies": [],
+      "target_azure_service": "Decommission",
+      "host": "localhost",
+      "port": 22,
+      "health_url": ""
+    }
+  ]
+}

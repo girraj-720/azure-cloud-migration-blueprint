@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+reports/
+*.csv
+*.xlsx
+.env
+.DS_Store
+Thumbs.db
